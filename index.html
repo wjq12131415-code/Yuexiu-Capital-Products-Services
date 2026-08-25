@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>越秀资本 - 综合金融产品服务库</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&display=swap');
+
+        :root {
+            /* 沿用越秀品牌色系，并适当加深以体现资本的稳健感 */
+            --navy: #123243;
+            --deep: #091f2b;
+            --orange: #d45b25;
+            --gold: #b8914b;
+            --ivory: #f7f3e9;
+            --muted: #66777e;
+            --line: #ded9cc;
+            --bg-card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            color: #233942;
+            background: var(--ivory);
+            font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button, input, select {
+            font: inherit;
+            outline: none;
+        }
+
+        button, a {
+            color: inherit;
+            transition: all 0.2s ease;
+        }
+
+        header {
+            height: 76px;
+            padding: 0 clamp(22px, 6vw, 90px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(247, 243, 233, 0.94);
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            backdrop-filter: blur(15px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand i {
+            width: 5px;
+            height: 42px;
+            border-radius: 8px;
+            background: var(--orange);
+            box-shadow: 8px 0 #edc4ac;
+        }
+
+        .brand.inverse i {
+            box-shadow: 8px 0 rgba(212, 91, 37, 0.2);
+        }
+
+        .brand div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand strong {
+            font-family: serif;
+            font-size: 18px;
+            letter-spacing: 0.16em;
+            color: var(--navy);
+        }
+
+        .brand.inverse strong {
+            color: white;
+        }
+
+        .brand small {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 0.08em;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        nav a {
+            text-decoration: none;
+        }
+        
+        nav a:hover {
+            color: var(--orange);
+        }
+
+        .hero {
+            min-height: 570px;
+            padding: 80px clamp(24px, 8vw, 120px);
+            display: grid;
+            grid-template-columns: 1.4fr 0.6fr;
+            align-items: center;
+            gap: 70px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f9f6ed 55%, #dce9e8);
+        }
+
+        .hero:after {
+            content: "";
+            position: absolute;
+            left: -5%;
+            right: -5%;
+            bottom: -80px;
+            height: 210px;
+            border-radius: 50% 55% 0 0;
+            background: linear-gradient(12deg, #17394a 45%, #37636d 46%, #85a6a1 60%, transparent 61%);
+            opacity: 0.82;
+            pointer-events: none;
+        }
+
+        .hero-copy, .hero-card {
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            margin: 0 0 14px;
+            color: var(--orange);
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 0;
+            color: var(--navy);
+            font: 700 clamp(45px, 6vw, 76px)/1.16 serif;
+            letter-spacing: 0.04em;
+        }
+
+        .hero h1 em {
+            color: var(--orange);
+            font-style: normal;
+        }
+
+        .hero-copy > p:not(.eyebrow) {
+            max-width: 650px;
+            margin: 25px 0 0;
+            color: #5a6d72;
+            font-size: 17px;
+            line-height: 1.9;
+        }
+
+        .actions {
+            display: flex;
+            gap: 14px;
+            margin-top: 36px;
+        }
+
+        .actions a {
+            padding: 14px 22px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .actions a.primary {
+            color: white;
+            background: var(--orange);
+        }
+        
+        .actions a.primary:hover {
+            background: #b84b1a;
+        }
+
+        .actions a.secondary {
+            border: 1px solid #879a9c;
+            background: #faf7ef;
+        }
+        
+        .actions a.secondary:hover {
+            background: white;
+            border-color: var(--navy);
+        }
+
+        .hero-card {
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.68);
+            box-shadow: 0 22px 60px rgba(22, 52, 64, 0.13);
+            backdrop-filter: blur(12px);
+        }
+
+        .hero-card > span {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .hero-card > b {
+            display: block;
+            margin: 5px 0 22px;
+            color: var(--navy);
+            font-size: 19px;
+        }
+
+        .hero-card > div {
+            display: flex;
+            align-items: baseline;
+            gap: 13px;
+            padding: 15px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .hero-card strong {
+            color: var(--orange);
+            font-size: 31px;
+            font-weight: 800;
+        }
+
+        .hero-card small {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .journeys {
+            padding: 38px clamp(24px, 6vw, 90px);
+            background: var(--navy);
+            color: white;
+        }
+
+        .journeys > p {
+            margin: 0 0 18px;
+            color: #abc0c7;
+            font-size: 12px;
+        }
+
+        .journeys > div {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1px;
+            background: #496675;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .journeys button {
+            min-height: 88px;
+            padding: 15px 20px;
+            text-align: left;
+            color: white;
+            border: 0;
+            background: var(--navy);
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .journeys button:hover {
+            background: #1b4557;
+        }
+
+        .journeys span {
+            display: block;
+            font-size: 11px;
+            color: #85a6a1;
+            margin-bottom: 8px;
+            font-family: Monaco, monospace;
+            letter-spacing: 0.1em;
+        }
+
+        .catalog {
+            padding: 70px clamp(24px, 6vw, 90px);
+        }
+
+        .catalog .title {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .catalog .title h2 {
+            margin: 0;
+            font-size: 32px;
+            color: var(--navy);
+        }
+
+        #count {
+            margin: 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        #count b {
+            color: var(--orange);
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filters label, .filters select, .filters input[type="text"] {
+            font-size: 13px;
+            color: var(--navy);
+        }
+        
+        .filters .search {
+            display: flex;
+            align-items: center;
+            background: var(--ivory);
+            padding: 0 12px;
+            border-radius: 4px;
+            flex-grow: 1;
+            min-width: 250px;
+            border: 1px solid transparent;
+        }
+
+        .filters .search:focus-within {
+            border-color: var(--line);
+        }
+
+        .filters .search span {
+            font-size: 16px;
+            color: var(--muted);
+            margin-right: 8px;
+        }
+
+        .filters input[type="text"] {
+            border: 0;
+            background: transparent;
+            padding: 10px 0;
+            width: 100%;
+        }
+        
+        .filters input[type="text"]::placeholder {
+            color: #a0b2b8;
+        }
+
+        .filters select {
+            padding: 10px 14px;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .filters .toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 0 10px;
+            font-weight: 500;
+            display: none; /* Hidden as Yuexiu Capital doesn't specifically separate 'core' in the same way */
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .product {
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .product:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.06);
+            border-color: transparent;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tags span {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: var(--ivory);
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        /* Specific Provider Tag Colors */
+        .tags span.tag-租赁 { background: rgba(212, 91, 37, 0.1); color: var(--orange); }
+        .tags span.tag-资产 { background: rgba(184, 145, 75, 0.15); color: var(--gold); }
+        .tags span.tag-基金 { background: rgba(18, 50, 67, 0.1); color: var(--navy); }
+        .tags span.tag-期货 { background: rgba(102, 119, 126, 0.15); color: var(--deep); }
+        .tags span.tag-担保 { background: rgba(133, 166, 161, 0.2); color: #37636d; }
+
+
+        .product small {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .product h3 {
+            margin: 0 0 12px;
+            font-size: 18px;
+            color: var(--navy);
+            line-height: 1.4;
+        }
+
+        .product p {
+            margin: 0 0 20px;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .aud {
+            background: #fcfcfc;
+            border: 1px dashed var(--line);
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+
+        .aud b {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--navy);
+        }
+
+        .aud span {
+            color: #5a6d72;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product button {
+            background: transparent;
+            border: 1px solid var(--line);
+            padding: 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--navy);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product button:hover {
+            background: var(--navy);
+            color: white;
+            border-color: var(--navy);
+        }
+        
+        .product button span {
+            color: var(--orange);
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            padding: 80px 20px;
+            text-align: center;
+            color: var(--muted);
+            background: white;
+            border-radius: 8px;
+            border: 1px dashed var(--line);
+        }
+
+        .path {
+            padding: 80px clamp(24px, 6vw, 90px);
+            background: white;
+        }
+
+        .path h2 {
+            margin: 0 0 40px;
+            font-size: 32px;
+            color: var(--navy);
+        }
+
+        .path > div {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .path article {
+            background: var(--ivory);
+            padding: 30px 25px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .path article span {
+            font-family: serif;
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--line);
+            line-height: 1;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .path article b {
+            display: block;
+            font-size: 17px;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .path article small {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+            display: block;
+        }
+
+        .path article button {
+            margin-top: 20px;
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid var(--orange);
+            color: var(--orange);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .path article button:hover {
+            background: var(--orange);
+            color: white;
+        }
+
+        footer {
+            background: var(--deep);
+            color: #879a9c;
+            padding: 60px clamp(24px, 6vw, 90px);
+            display: flex;
+            justify-content: space-between;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        footer b {
+            display: block;
+            color: white;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        #modal {
+            position: relative;
+            z-index: 100;
+        }
+        
+        #modal:empty {
+            display: none;
+        }
+
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 31, 43, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: flex-end;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .drawer {
+            background: white;
+            width: 100%;
+            max-width: 640px;
+            height: 100%;
+            padding: 50px 40px;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+            pointer-events: auto;
+        }
+
+        .drawer .x {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: #f1efea;
+            border: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            z-index: 2;
+        }
+        
+        .drawer .x:hover {
+            background: var(--line);
+        }
+
+        .drawer h2 {
+            margin: 10px 0 20px;
+            font-size: 26px;
+            color: var(--navy);
+            line-height: 1.3;
+        }
+
+        .drawer .lead {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #4a5c63;
+            margin-bottom: 30px;
+        }
+
+        .drawer h4 {
+            font-size: 14px;
+            color: var(--navy);
+            margin: 30px 0 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .drawer p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .drawer p.pre {
+            white-space: pre-wrap;
+        }
+        
+        .drawer ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .drawer p.risk {
+            color: #a84b25;
+            background: #fcf4f1;
+            padding: 12px;
+            border-radius: 4px;
+        }
+        
+        .drawer p.note {
+            font-size: 11px;
+            margin-top: 30px;
+            border-top: 1px dashed var(--line);
+            padding-top: 15px;
+            text-align: center;
+        }
+
+        .drawer dl {
+            margin: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .drawer dl div {
+            background: var(--ivory);
+            padding: 12px 15px;
+            border-radius: 4px;
+        }
+
+        .drawer dt {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .drawer dd {
+            margin: 0;
+            font-size: 13px;
+            color: var(--navy);
+            line-height: 1.5;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding-bottom: 120px;
+            }
+            .hero-card {
+                max-width: 500px;
+            }
+            .path > div {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .journeys > div {
+                grid-template-columns: 1fr;
+            }
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filters .search {
+                width: 100%;
+            }
+            .official {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .path > div {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                display: none;
+            }
+            .drawer {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (hover: none) {
+            .product button:active {
+                background: var(--navy);
+                color: white;
+            }
+            .drawer .x:active {
+                background: var(--line);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app"></div>
+
+    <script>
+        // 越秀资本产品数据 (源自2026年产品服务手册)
+        window.PRODUCTS = [
+            // 一、租赁服务 (越秀租赁)
+            {"id":"YXZL-01","provider":"越秀租赁","providerClass":"tag-租赁","category":"租赁服务","name":"融资租赁 (直租/回租)","summary":"提供灵活直租或回租服务，盘活存量资产，满足多样化资金需求。","audience":"新能源(风电、光伏、储能、水电等)、高端装备、工程机械、商用车/乘用车、船舶航运等企业。","scenario":"资产投资、设备/车辆/船舶更新改造或购置等存在各类融资需求。","journey":"租赁服务","details":[{"label":"产品模式","value":"直接租赁 (直租)、售后回租 (回租)"},{"label":"办理机构","value":"广州越秀融资租赁有限公司"}],"advantages":"- 产品方案灵活，可为客户灵活设计租金支付频率、期限等\n- 资金用途广泛，可满足客户多样化资金需求\n- 附加效益较好，可为客户盘活存量资产和带来节税效应。","process":"结合项目建设进度定制建设期直租方案/盘活现有资产回租 -> 结合运营周期设置弹性租期 -> 完成放款及设备交付。","note":"截至2025年，越秀租赁总资产超1000亿元，累计投放超3100亿元。","officialUrl":"https://www.yuexiu.com/"},
+            {"id":"YXZL-02","provider":"越秀租赁","providerClass":"tag-租赁","category":"租赁服务","name":"普惠租赁","summary":"与设备制造厂商、经销商合作，利用租赁为购买其产品的客户提供融资，实现产品促销。","audience":"工程机械、商用车/乘用车、户用光伏领域的厂商、经销商及终端企业和自然人客户。","scenario":"购买生产运输设备或建设光伏电站，缓解前期资金压力。","journey":"租赁服务","details":[{"label":"产品模式","value":"厂商租赁、零售租赁 (支持线上化审批)"},{"label":"办理机构","value":"广州越秀融资租赁有限公司"}],"advantages":"- 线上申请，方便快捷，最快T+0.5天审批放款\n- 缓解客户资金压力，前期仅需支付首付款\n- 加快厂商/经销商的产品销售，扩大销售规模","process":"厂商/经销商线上推荐客户 -> 越秀租赁系统自动审批 -> 放款 -> 终端客户弹性还款。","note":"","officialUrl":"https://www.yuexiu.com/"},
+            {"id":"YXZL-03","provider":"越秀租赁","providerClass":"tag-租赁","category":"租赁服务","name":"经营性租赁","summary":"提供设备使用权的同时提供设备的维修、保养等专业服务。","audience":"对工程机械、高端装备、户用光伏电站存在租赁、使用需求的企业及自然人客户。","scenario":"以金融赋能新能源等赛道，盘活闲置资产（如农村屋顶），按需使用设备。","journey":"租赁服务","details":[{"label":"适用领域","value":"工程机械、高端装备、户用分布式光伏"},{"label":"办理机构","value":"广州越秀融资租赁有限公司"}],"advantages":"- 租赁期限灵活，可根据客户需求制定\n- 减少客户负债，租金可计入相关资产成本或当期损益\n- 按需选择设备，避免设备过时风险","process":"联合新能源龙头企业合作 -> 向企业采购设备/电站 -> 经营性租赁给项目公司 -> 定期收取租金共享收益。","note":"","officialUrl":"https://www.yuexiu.com/"},
+            
+            // 二、特殊资产管理 (广州资产)
+            {"id":"GZAM-01","provider":"广州资产","providerClass":"tag-资产","category":"特殊资产管理","name":"不良资产收购处置","summary":"收购金融或非金融机构出售的不良资产，通过管理、经营和处置实现价值变现与增值。","audience":"存在不良/低效资产出让需求的金融机构(银行/信托等)及企业；对不良资产有收购、投资意向的客户。","scenario":"化解区域金融风险，不良债权收购，抵债资产盘活运营。","journey":"特殊资产管理","details":[{"label":"处置方式","value":"追加投资、债转股、以物抵债、租赁运营、债权追偿、债务重组等"},{"label":"业务资质","value":"对公批量、对公单户和个人不良贷款批量转让"},{"label":"办理机构","value":"广州资产管理有限公司"}],"advantages":"- 牌照齐全，拥有全业务资质\n- 资本雄厚，累计收购债权超3600亿元\n- 处置渠道丰富，拥有一批意向投资者\n- 合作模式灵活，定制一体化处置方案","process":"债权收购 -> 债务重组/司法处置/资产抵债 -> 资产运营与价值修复 -> 变现/增值退出。","note":"广州资产是广东省第二家省级地方资产管理公司。","officialUrl":"https://www.yuexiu.com/"},
+            {"id":"GZAM-02","provider":"广州资产","providerClass":"tag-资产","category":"特殊资产管理","name":"问题企业纾困","summary":"对问题企业实施纾困，优化资产负债结构，恢复生产经营能力和偿债能力。","audience":"拟通过追加投资、重组重整等方式修复并提升问题企业价值的财务投资者或产业投资方。","scenario":"上市公司退市风险化解、金融科技/新能源等面临资金链断裂的实体企业重整。","journey":"特殊资产管理","details":[{"label":"纾困方式","value":"阶段性持股(含破产重整投资)、共益债投资、收购问题企业剥离资产等"},{"label":"办理机构","value":"广州资产管理有限公司"}],"advantages":"- 产业资源丰富，可嫁接各类产业及专业服务商生态圈\n- 业务推动力强，与金融机构、法院、管理人协会关系良好\n- 项目经验丰富，具备大型重组重整和纾困运作能力","process":"深度尽调研判 -> 联合产业投资方定制协同方案 -> 参与重整投资(如认购转增股票) -> 恢复企业常态化经营。","note":"","officialUrl":"https://www.yuexiu.com/"},
+
+            // 三、产业基金 (越秀产业基金)
+            {"id":"YXF-01","provider":"越秀产业基金","providerClass":"tag-基金","category":"产业基金","name":"股权投资基金","summary":"以非公开方式向投资者募集资金，对具有显著竞争优势的科创类企业进行股权投资。","audience":"初创期、成长期、Pre-IPO的优质科创企业；以及险资、社保、政府引导基金等投资者(LP)。","scenario":"企业股权融资、机构资产配置。聚焦国防科技、商业航天、人工智能、半导体、新能源、生物医药等新质生产力赛道。","journey":"产业基金","details":[{"label":"投资阶段","value":"初创期、成长期、Pre-IPO及战略配售"},{"label":"办理机构","value":"广州越秀产业投资基金管理股份有限公司"}],"advantages":"- 聚焦核心赛道，拥有完善项目研判体系\n- 深耕优质企业，联动头部券商，项目储备充足\n- 优异投资成绩（已投195家，上市/过会50家）\n- 深度投后赋能，精准对接产业/客户/科研资源","process":"基金募集 -> 标的筛选研判 -> 股权直投/战略配售 -> 生态运营与投后赋能 -> 资本市场退出。","note":"越秀产业基金累计资产管理规模超1500亿元。","officialUrl":"https://www.yuexiu.com/"},
+            {"id":"YXF-02","provider":"越秀产业基金","providerClass":"tag-基金","category":"产业基金","name":"母基金投资基金 (FOF)","summary":"主要向优秀的私募子基金进行投资，从而间接投资于底层优质项目的基金。","audience":"保险公司、政府引导基金等LP投资者；以及国内头部/优质子基金管理机构(GP)。","scenario":"“以投促引”助力地方产业集聚，平衡风险收益与流动性的稳健资产配置。","journey":"产业基金","details":[{"label":"产品类型","value":"FOF基金(长期价值)、S基金(流动性收益)、FOF跟投(优质项目放大收益)"},{"label":"办理机构","value":"广州越秀产业投资基金管理股份有限公司"}],"advantages":"- 产品组合完善 (FOF + S基金 + 直投)\n- 资产配置稳健，有效平衡风险收益\n- 合作渠道丰富，链接产业型/并购型专业GP\n- 市场认可度高，屡获最佳国资母基金及S买方机构大奖","process":"联合政府/国资设立母基金 -> 筛选子基金投资(FOF+直投) -> 引入项目落地(以投促引) -> 本金循环出资。","note":"","officialUrl":"https://www.yuexiu.com/"},
+            {"id":"YXF-03","provider":"越秀产业基金","providerClass":"tag-基金","category":"产业基金","name":"新能源投资基金","summary":"投资于风电、光伏、储能等领域，获取稳定现金流回流及资产增值的基金。","audience":"险资、政府引导基金等投资者；以及能源央国企、新能源投资运营商及设备厂商。","scenario":"保险机构长期稳定生息资产配置；新能源企业重资产出表及资金回笼。","journey":"产业基金","details":[{"label":"投资标的","value":"成熟期风电、光伏、储能等新能源底层资产"},{"label":"办理机构","value":"广州越秀产业投资基金管理股份有限公司"}],"advantages":"- 与能源/电网央国企及头部厂商建立战略合作\n- 具备科学资产评价体系，精准锁定优质标的\n- 建设线上化电站管理平台，构建ABS/REITs等多元退出渠道","process":"设立专项基金 -> 投资/收购成熟期新能源资产 -> 委托企业运维 -> 稳定现金流分红 -> 资本运作退出。","note":"","officialUrl":"https://www.yuexiu.com/"},
+
+            // 四、期货服务 (广州期货)
+            {"id":"GZQH-01","provider":"广州期货","providerClass":"tag-期货","category":"期货服务","name":"期货经纪业务","summary":"接受委托，为客户进行期货交易，提供投研分析与套保方案设计。","audience":"新能源、有色/黑色金属等产业链实体企业；金融机构；专业与个人投资者。","scenario":"企业原材料价格波动的风险对冲，机构资产配置与套利交易。","journey":"期货服务","details":[{"label":"主要领域","value":"绿色产业链、有色产业链与黑色产业链"},{"label":"办理机构","value":"广州期货股份有限公司"}],"advantages":"- 聚焦新能源、有色等特色品种，提供专业研究支持\n- 提供开户、交易、结算、风控一站式服务\n- 提供套保方案设计、仓单质押等个性化定制服务","process":"开户确立委托关系 -> 制定月度套保/交易策略 -> 建立期货头寸 -> 动态调整及效果评估。","note":"广州期货为越秀资本控股公司。","officialUrl":"https://www.yuexiu.com/"},
+            {"id":"GZQH-02","provider":"广州期货","providerClass":"tag-期货","category":"期货服务","name":"期货资产管理","summary":"涵盖低波、中波FOF与CTA系列产品，满足从稳健理财到高收益追求的全场景投资需求。","audience":"追求稳健的个人/企业(稳安/瑞远系列)；追求更高收益的高净值客户/机构(稳进/CTA系列)。","scenario":"满足不同风险偏好的财富管理及国有资金稳健增值需求。","journey":"期货服务","details":[{"label":"产品策略","value":"低波FOF、中低波FOF、中波FOF、CTA及全天候产品"},{"label":"办理机构","value":"广州期货股份有限公司"}],"advantages":"- 多策略产品线，适配全场景投资需求\n- 规范化投研流程，保障决策科学性\n- 核心产品设自有资金及员工跟投，与投资者风险共担","process":"需求测评 -> 匹配FOF或CTA资管计划 -> 认购/投资 -> 持续投后管理与透明化信披。","note":"","officialUrl":"https://www.yuexiu.com/"},
+            {"id":"GZQH-03","provider":"广州期货","providerClass":"tag-期货","category":"期货服务","name":"衍生品交易 (场外)","summary":"以互换合约、远期合约和非标期权等为标的，为产业客户定制风险对冲工具。","audience":"涉及农产品、能化、贵金属、有色等期货品种的生产或贸易型企业，及保险/证券公司。","scenario":"锁定采购成本/销售价格，对冲库存贬值及基差变动风险。","journey":"期货服务","details":[{"label":"交易标的","value":"场外期权、远期合约、互换合约等定制组合"},{"label":"办理机构","value":"广期资本 (广州期货全资子公司)"}],"advantages":"- 精准风控：定制衍生品组合有效对冲市场风险\n- 锁定利差：提前锁定购销价格空间\n- 灵活适配：支持合约与策略依据企业购销周期灵活调整","process":"风险诊断 -> 设计期权/互换组合策略 (如固定赔付累购等) -> 场外交易执行 -> 到期行权或平仓。","note":"","officialUrl":"https://www.yuexiu.com/"},
+            {"id":"GZQH-04","provider":"广州期货","providerClass":"tag-期货","category":"期货服务","name":"做市服务","summary":"为特定的期货、期权合约提供连续报价或回应询价，提供市场流动性。","audience":"期货市场交易者、交易所。","scenario":"平滑合约价差，提供流动性，助力期货市场功能发挥。","journey":"期货服务","details":[{"label":"覆盖品种","value":"锡、工业硅、天然橡胶、氧化铝等"},{"label":"办理机构","value":"广州期货股份有限公司"}],"advantages":"- 做市收益率稳居行业前列，风险事件零记录\n- 自主研发做市系统，响应快，策略优化精准\n- 屡获上期所做市大奖","process":"运用自研量化策略系统 -> 持续双边报价/回应询价 -> 稳定市场流动性。","note":"","officialUrl":"https://www.yuexiu.com/"},
+            {"id":"GZQH-05","provider":"广州期货","providerClass":"tag-期货","category":"期货服务","name":"大宗商品风险管理","summary":"包含贸易类(基差/含权贸易等)和资金类(约定购回/代理采购等)业务，结合期权工具管理库存。","audience":"涉及新能源、能化、金属等品种的生产或贸易型企业。","scenario":"去库存、资金回笼，以及在价格震荡市中锁定较高利润。","journey":"期货服务","details":[{"label":"业务模式","value":"基差贸易、含权贸易、串换贸易、代理购销等"},{"label":"办理机构","value":"广期资本 (广州期货全资子公司)"}],"advantages":"- 期现结合，提供多样化贸易定价方式\n- 结合衍生工具(如累沽期权结构)动态管理库存风险","process":"确认去库存/融资需求 -> 制定含权贸易方案 -> 依据观测期价格动态成交 -> 现货交割结算。","note":"","officialUrl":"https://www.yuexiu.com/"},
+
+            // 五、担保及资金托管 (越秀担保/置业担保)
+            {"id":"YXDB-01","provider":"越秀担保及置业担保","providerClass":"tag-担保","category":"担保及资金托管","name":"融资担保","summary":"提供银担批量担保、商票保，以及房产相关的提放保、拍卖担保、赎楼担保等。","audience":"大湾区小微企业、个体工商户；存在票据贴现需求的企业；购房/赎楼需信贷担保的自然人。","scenario":"小微企业信贷增信、商票贴现、法拍房贷款阶段性垫资、二手房转按揭置换。","journey":"担保及资金托管","details":[{"label":"主要产品","value":"提放保、拍卖担保、赎楼担保、商票保等"},{"label":"办理机构","value":"越秀担保 / 置业担保"}],"advantages":"- 合作银行多，资金渠道丰富\n- 审批效率高，流程短，综合费率低\n- 减少过桥资金拆借成本，加快房产交易进度","process":"资质审核 -> 缴纳保证金/签订协议 -> 担保公司出具保函 -> 银行据此放款 -> 完成后续抵押登记。","note":"","officialUrl":"https://www.yuexiu.com/"},
+            {"id":"YXDB-02","provider":"越秀担保及置业担保","providerClass":"tag-担保","category":"担保及资金托管","name":"非融资担保","summary":"为企业参与招投标、合同履约、诉讼保全等提供不可撤销的保证担保。","audience":"央国企及其核心子公司、大湾区企业；有诉讼保全需求的法人或自然人。","scenario":"政企采购投标、工程履约保证金替代、法院诉讼财产保全。","journey":"担保及资金托管","details":[{"label":"主要产品","value":"投标担保、履约担保、诉讼保全担保"},{"label":"办理机构","value":"越秀担保"}],"advantages":"- 电子保函替代现金保证金，大幅降低企业资金占用\n- 审批效率高，线上申报次日出函\n- 国有担保背景，法院及合作方认可度极高","process":"线上平台提交申请 -> 简易审核 -> 开立电子保函 -> 提交招标方/法院。","note":"","officialUrl":"https://www.yuexiu.com/"},
+            {"id":"YXDB-03","provider":"越秀担保及置业担保","providerClass":"tag-担保","category":"担保及资金托管","name":"房屋交易资金托管","summary":"为房屋买卖双方提供交易资金托管服务，确保交易达成后再划付资金。","audience":"具有房产交易资金托管需求的自然人客户。","scenario":"二手房买卖首付款/尾款安全监管，防范交易中途纠纷或资金挪用风险。","journey":"担保及资金托管","details":[{"label":"办理渠道","value":"线下网点或线上微信小程序"},{"label":"办理机构","value":"置业担保"}],"advantages":"- 方便快捷，支持线上签约办理\n- 材料简单，凭买卖合同即可申请\n- 支持跨行收付款自动划转，资金绝对安全","process":"签订买卖合同 -> 买方将首付款存入专属托管账户 -> 房产过户登记完成 -> 置业担保向卖方划付资金。","note":"","officialUrl":"https://www.yuexiu.com/"}
+        ];
+
+        // 综合金融服务数据
+        window.COMP_SERVICES = [
+            {
+                id: "comp-green",
+                title: "绿色金融",
+                summary: "面向以光伏、风电、储能为核心的新能源产业提供综合金融服务，包括：户用分布式光伏、工商业光伏、陆上风电、独立储能、用户侧储能等细分领域。",
+                audience: "新能源设备制造商\n新能源开发运营企业\n能源及电网类央国企\n以新能源资产为投资标的的金融机构或产业资本",
+                products: "基金股权投资 + 基金资产投资 + 融资租赁 + 经营性租赁 + 银行贷款 + 期货经纪与风险管理",
+                advantages: "产业资源与金融资源丰富，实现双向深度赋能\n专业度高且业务模式成熟，高效提供金融服务\n资本实力与资产运营力强，保障资产价值增值",
+                caseTitle: "新能源企业集团综合金融服务项目",
+                caseDesc: "为国内新能源龙头企业打造“基金+租赁+银行+期货”综合金融方案。建设阶段提供基金与租赁融资；并网后设立收益型基金投资存量电站；并通过股权投资及贷款助其完善产业链布局。同时依托期货专业能力对冲原材料价格波动，累计合作规模超百亿元。"
+            },
+            {
+                id: "comp-tech",
+                title: "科技金融",
+                summary: "围绕新质生产力，聚焦硬科技，面向战略性新兴产业、未来产业提供综合金融服务，包括：半导体与集成电路、人工智能、具身机器人、智能网联与新能源汽车、低空经济与航空航天、生物医药与健康等细分领域。",
+                audience: "处于成长期、成熟期的优质科创类企业\n多元布局、创新孵化力强的大型产业集团",
+                products: "股权投资 + 境外上市 + 融资租赁 + 跨境融资 + 重组重整",
+                advantages: "全生命周期赋能，覆盖各发展阶段的一站式综合金融服务\n境内外市场联动，提供境内、境外(香港)多种金融产品\n产业链资源丰富，为客户嫁接上下游企业及大湾区科创资源",
+                caseTitle: "智能汽车企业集团综合金融服务项目",
+                caseDesc: "为头部汽车集团提供综合金融服务：对其内部孵化的芯片、功率器件及整车品牌进行多轮股权投资；联动创兴银行提供境外资金管理；通过融资租赁促进整车销售与换电站建设；并参与旗下商用车预重整投资，盘活产能，帮助其恢复常态化经营。"
+            },
+            {
+                id: "comp-inclusive",
+                title: "普惠金融",
+                summary: "面向以中小微企业或个人为直接用户的产业提供综合金融服务，包括：工程机械、商用车、乘用车等细分领域。",
+                audience: "商用车、工程机械等生产制造企业\n物流运输、工程建设等行业的企业或个人",
+                products: "股权投资 + 融资租赁 + 跨境融资 + 普惠租赁(厂商租赁、零售租赁)",
+                advantages: "丰富的产品矩阵，提供灵活多样的合作模式\n高效的审批效率，最快可实现T+0.5天放款\n完善的服务网络，覆盖全国各地的渠道网点",
+                caseTitle: "工程机械与商用车集团综合金融服务项目",
+                caseDesc: "以“普惠租赁+基金股权投资+跨境融资”助力头部厂商：通过厂商租赁/零售租赁为物流企业和个人购车提供融资，累计规模超150亿元；以产业基金参与客户混改；联动创兴银行为客户香港子公司提供贷款及资金管理，助力国际化业务。"
+            }
+        ];
+
+        const P = window.PRODUCTS;
+        // 核心服务板块
+        const J = ["全部业务", "租赁服务", "特殊资产管理", "产业基金", "期货服务", "担保及资金托管"];
+        // 提供机构
+        const V = ["全部机构", "越秀租赁", "广州资产", "越秀产业基金", "广州期货", "越秀担保及置业担保"];
+              
+        const s = { q: "", provider: "全部机构", journey: "全部业务", selected: null };
+        
+        // 安全转义函数
+        const esc = x => String(x ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        const nl = x => esc(x).replace(/\n/g, "<br>");
+
+        function filtered() {
+            let q = s.q.toLowerCase();
+            return P.filter(p => 
+                (!q || [p.id, p.name, p.summary, p.category, p.provider, p.audience, p.scenario].join(" ").toLowerCase().includes(q)) &&
+                (s.provider === "全部机构" || p.provider === s.provider) &&
+                (s.journey === "全部业务" || p.journey === s.journey)
+            );
+        }
+
+        function tags(p) {
+            return `<div class="tags"><span class="${p.providerClass || ''}">${esc(p.provider)}</span><span>${esc(p.journey)}</span></div>`;
+        }
+
+        function card(p) {
+            return `<article class="product" onclick="openModal('${esc(p.id)}')">
+                ${tags(p)}
+                <small>${esc(p.id)} · 越秀资本业务单元</small>
+                <h3>${esc(p.name)}</h3>
+                <p>${esc(p.summary)}</p>
+                <div class="aud"><b>应用场景</b><span>${esc(p.scenario)}</span></div>
+                <button type="button">查看详细方案 <span>→</span></button>
+            </article>`;
+        }
+
+        function shell() {
+            // PDF文件路径设置，指向同一文件夹下的正式手册
+            const pdfUrl = "越秀资本产品服务手册（2026年版）.pdf"; 
+
+            document.querySelector("#app").innerHTML = `
+                <header>
+                    <div class="brand">
+                        <i></i>
+                        <div><strong>越秀资本</strong><small>Yuexiu Capital (000987.SZ)</small></div>
+                    </div>
+                    <nav>
+                        <a href="#products">产品与服务</a>
+                        <!-- 核心要求：直接跳转PDF的超链接 -->
+                        <a href="${pdfUrl}" target="_blank" style="color: var(--orange);">📄 2026产品手册</a>
+                    </nav>
+                </header>
+                <section class="hero">
+                    <div class="hero-copy">
+                        <p class="eyebrow">稳健 · 专业 · 协同 · 创新</p>
+                        <h1>赋能实体经济<br><em>产业金融生态</em></h1>
+                        <p>依托“融资租赁、不良资产管理、投资管理+战略投资中信证券”的“3+1”核心产业结构，打造多元化、一站式综合金融服务体系。</p>
+                        <div class="actions">
+                            <a class="primary" href="#products">探索 ${P.length} 项核心业务方案</a>
+                            <a class="secondary" href="#comp-services">查看综合金融服务</a>
+                            <!-- 核心要求：PDF下载/预览入口 -->
+                            <a class="secondary" href="${pdfUrl}" target="_blank">阅读 2026版完整PDF手册</a>
+                        </div>
+                    </div>
+                    <div class="hero-card">
+                        <span>越秀资本 核心数据概览</span>
+                        <b>截至 2025 年末</b>
+                        <div>
+                            <strong>2132<small style="font-size: 18px;">亿</small></strong><small style="font-size: 18px;">资产总额</small>
+                        </div>
+                        <div>
+                            <strong>1500<small style="font-size: 18px;">亿</small></strong><small style="font-size: 18px;">基金管理规模</small>
+                        </div>
+                        <div>
+                            <strong>58<small style="font-size: 18px;">万+</small></strong><small style="font-size: 18px;">服务中小微客户数</small>
+                        </div>
+                    </div>
+                </section>
+                <section class="journeys">
+                    <p>按主营业务板块浏览</p>
+                    <div>
+                        ${J.slice(1).map((j, i) => `<button type="button" data-journey="${esc(j)}"><span>0${i + 1}</span>${esc(j)}</button>`).join("")}
+                    </div>
+                </section>
+                <section id="products" class="catalog">
+                    <div class="title">
+                        <div>
+                            <p class="eyebrow">COMPREHENSIVE FINANCIAL SERVICES</p>
+                            <h2>产品与服务库</h2>
+                        </div>
+                        <p id="count"></p>
+                    </div>
+                    <div class="filters">
+                        <label class="search">
+                            <span>⌕</span>
+                            <input id="search" aria-label="搜索业务" placeholder="搜索业务名称、场景或关键词...">
+                        </label>
+                        <select id="provider" aria-label="选择机构">
+                            ${V.map(x => `<option>${esc(x)}</option>`).join("")}
+                        </select>
+                        <select id="journey" aria-label="选择板块">
+                            ${J.map(x => `<option>${esc(x)}</option>`).join("")}
+                        </select>
+                    </div>
+                    <div id="cards" class="grid"></div>
+                </section>
+                <section id="comp-services" class="path">
+                    <p class="eyebrow">COMPREHENSIVE FINANCIAL SERVICES</p>
+                    <h2>综合金融服务</h2>
+                    <div>
+                        <article>
+                            <span>01</span>
+                            <b>绿色金融</b>
+                            <small>面向以光伏、风电、储能为核心的新能源产业提供综合金融服务。</small>
+                            <button type="button" onclick="openCompModal('comp-green')">查看详细服务</button>
+                        </article>
+                        <article>
+                            <span>02</span>
+                            <b>科技金融</b>
+                            <small>围绕新质生产力，聚焦硬科技，面向战略性新兴产业、未来产业提供综合金融服务。</small>
+                            <button type="button" onclick="openCompModal('comp-tech')">查看详细服务</button>
+                        </article>
+                        <article>
+                            <span>03</span>
+                            <b>普惠金融</b>
+                            <small>面向以中小微企业或个人为直接用户的产业提供综合金融服务。</small>
+                            <button type="button" onclick="openCompModal('comp-inclusive')">查看详细服务</button>
+                        </article>
+                    </div>
+                </section>
+                <footer>
+                    <div class="brand inverse">
+                        <i></i>
+                        <div><strong>越秀资本</strong><small>国内领先的产业金融上市平台</small></div>
+                    </div>
+                    <div>
+                        <b>声明与提示</b>
+                        <p>本网站旨在为您提供便捷的信息汇总与结构化查询。具体业务合作模式、审批要求及最终解释权归越秀资本及其下属各业务单元所有。</p>
+                    </div>
+                </footer>
+                <div id="modal"></div>
+            `;
+            bind();
+            render();
+        }
+
+        function render() {
+            const a = filtered();
+            const cards = document.querySelector("#cards");
+            document.querySelector("#count").innerHTML = `共有 <b>${a.length}</b> 项业务方案和3项综合金融服务。`;
+            
+            cards.innerHTML = a.length 
+                ? a.map(card).join("") 
+                : `<div class="empty">未找到符合条件的业务，请尝试更换搜索词或筛选条件。</div>`;
+        }
+
+        window.openModal = function(id) {
+            const p = P.find(x => x.id === id);
+            if (!p) return;
+            
+            s.selected = p;
+            
+            try {
+                history.replaceState(null, "", `?service=${encodeURIComponent(id)}`);
+            } catch(e) {}
+            
+            document.body.style.overflow = "hidden";
+            
+            document.querySelector("#modal").innerHTML = `
+                <div class="backdrop" id="modal-backdrop">
+                    <article class="drawer" id="modal-drawer">
+                        <button class="x" aria-label="关闭" type="button" id="modal-close">×</button>
+                        ${tags(p)}
+                        <small>${esc(p.id)} · ${esc(p.category)}</small>
+                        <h2>${esc(p.name)}</h2>
+                        <p class="lead">${esc(p.summary)}</p>
+                        
+                        <h4>目标客群</h4>
+                        <p>${nl(p.audience)}</p>
+                        
+                        <h4>核心应用场景</h4>
+                        <p>${nl(p.scenario)}</p>
+                        
+                        ${p.advantages ? `<h4>服务优势</h4><p class="pre">${nl(p.advantages)}</p>` : ""}
+                        ${p.process ? `<h4>合作流程概览</h4><p class="pre">${nl(p.process)}</p>` : ""}
+                        
+                        ${p.details?.length ? `<h4>业务基础参数</h4><dl>${p.details.map(d => `<div><dt>${esc(d.label)}</dt><dd>${nl(d.value)}</dd></div>`).join("")}</dl>` : ""}
+                        
+                        ${p.note ? `<p class="note">${nl(p.note)}</p>` : ""}
+                    </article>
+                </div>
+            `;
+            
+            const bg = document.getElementById("modal-backdrop");
+            const closeBtn = document.getElementById("modal-close");
+            const drawer = document.getElementById("modal-drawer");
+            
+            closeBtn.addEventListener('click', closeModal);
+            closeBtn.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                closeModal();
+            });
+
+            bg.addEventListener('click', function(e) {
+                if (e.target === bg) closeModal();
+            });
+            
+            drawer.addEventListener('click', function(e) { e.stopPropagation(); });
+            drawer.addEventListener('touchend', function(e) { e.stopPropagation(); });
+        };
+
+        window.openCompModal = function(id) {
+            const data = window.COMP_SERVICES.find(x => x.id === id);
+            if (!data) return;
+            
+            document.body.style.overflow = "hidden";
+            
+            document.querySelector("#modal").innerHTML = `
+                <div class="backdrop" id="modal-backdrop">
+                    <article class="drawer" id="modal-drawer">
+                        <button class="x" aria-label="关闭" type="button" id="modal-close">×</button>
+                        <small>综合金融服务 · COMPREHENSIVE SERVICES</small>
+                        <h2>${esc(data.title)}</h2>
+                        <p class="lead">${esc(data.summary)}</p>
+                        
+                        <h4>目标客群</h4>
+                        <p class="pre">${nl(data.audience)}</p>
+                        
+                        <h4>综合金融产品</h4>
+                        <p class="pre">${nl(data.products)}</p>
+                        
+                        <h4>服务优势</h4>
+                        <p class="pre">${nl(data.advantages)}</p>
+                        
+                        <h4>服务案例：${esc(data.caseTitle)}</h4>
+                        <p>${nl(data.caseDesc)}</p>
+                        
+                    </article>
+                </div>
+            `;
+            
+            const bg = document.getElementById("modal-backdrop");
+            const closeBtn = document.getElementById("modal-close");
+            const drawer = document.getElementById("modal-drawer");
+            
+            closeBtn.addEventListener('click', closeModal);
+            closeBtn.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                closeModal();
+            });
+
+            bg.addEventListener('click', function(e) {
+                if (e.target === bg) closeModal();
+            });
+            
+            drawer.addEventListener('click', function(e) { e.stopPropagation(); });
+            drawer.addEventListener('touchend', function(e) { e.stopPropagation(); });
+        };
+
+        function closeModal() {
+            s.selected = null;
+            try {
+                history.replaceState(null, "", location.pathname);
+            } catch(e){}
+            document.body.style.overflow = "";
+            document.querySelector("#modal").innerHTML = "";
+        }
+
+        function bind() {
+            document.querySelector("#search").oninput = e => { s.q = e.target.value; render(); };
+            document.querySelector("#provider").onchange = e => { s.provider = e.target.value; render(); };
+            document.querySelector("#journey").onchange = e => { s.journey = e.target.value; render(); };
+            
+            document.querySelectorAll("[data-journey]").forEach(b => {
+                b.onclick = () => {
+                    s.journey = b.dataset.journey;
+                    document.querySelector("#journey").value = s.journey;
+                    render();
+                    document.querySelector("#products").scrollIntoView({ behavior: "smooth" });
+                };
+            });
+            
+            document.onkeydown = e => {
+                if (e.key === "Escape") closeModal();
+            };
+        }
+
+        // 初始化
+        shell();
+        
+        // 深度链接支持
+        try {
+            const deep = new URLSearchParams(location.search).get("service");
+            if (deep) window.openModal(deep);
+        } catch(e){}
+        
+    </script>
+</body>
+</html>
